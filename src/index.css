@@ -20,6 +20,19 @@
   --radius-full: 9999px;
 
   --spacing-container-max: 45rem;
+
+  --color-cat-supermarket: #16a34a;
+  --color-cat-restaurants: #ea580c;
+  --color-cat-transport: #0284c7;
+  --color-cat-car-fuel: #ca8a04;
+  --color-cat-car-maintenance: #b45309;
+  --color-cat-home: #0d9488;
+  --color-cat-bills: #6366f1;
+  --color-cat-health: #e11d48;
+  --color-cat-leisure: #9333ea;
+  --color-cat-subscriptions: #2563eb;
+  --color-cat-takeaway: #db2777;
+  --color-cat-other: #64748b;
 }
 
 @media (prefers-color-scheme: dark) {
