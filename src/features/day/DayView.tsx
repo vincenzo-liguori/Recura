@@ -27,6 +27,7 @@ export function DayView({ date, onBack }: DayViewProps) {
   const [expenseToDelete, setExpenseToDelete] = useState<Expense | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const isLoading = dayData?.date !== date;
   const expenses = dayData?.date === date ? dayData.expenses : [];
@@ -77,6 +78,7 @@ export function DayView({ date, onBack }: DayViewProps) {
         await expenseRepository.create(input);
       }
       await reloadExpenses(date);
+      setRefreshKey((value) => value + 1);
     } catch {
       setActionError('Impossibile salvare la spesa. Riprova.');
     } finally {
@@ -98,6 +100,7 @@ export function DayView({ date, onBack }: DayViewProps) {
       }
       setExpenseToDelete(null);
       await reloadExpenses(date);
+      setRefreshKey((value) => value + 1);
     } catch {
       setActionError('Impossibile eliminare la spesa. Riprova.');
     } finally {
@@ -136,6 +139,7 @@ export function DayView({ date, onBack }: DayViewProps) {
         date={date}
         editingExpense={editingExpense}
         isSubmitting={isSubmitting}
+        refreshKey={refreshKey}
         onSubmit={handleSubmit}
         onCancelEdit={() => setEditingExpense(null)}
       />

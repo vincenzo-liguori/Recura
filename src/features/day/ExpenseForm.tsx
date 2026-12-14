@@ -12,10 +12,13 @@ import {
   type Expense,
 } from '../../domain';
 
+import { CategoryStatsBox } from './CategoryStatsBox';
+
 export interface ExpenseFormProps {
   readonly date: DateString;
   readonly editingExpense: Expense | null;
   readonly isSubmitting: boolean;
+  readonly refreshKey: number;
   readonly onSubmit: (input: CreateExpenseInput) => Promise<void>;
   readonly onCancelEdit: () => void;
 }
@@ -24,6 +27,7 @@ export function ExpenseForm({
   date,
   editingExpense,
   isSubmitting,
+  refreshKey,
   onSubmit,
   onCancelEdit,
 }: ExpenseFormProps) {
@@ -156,6 +160,15 @@ export function ExpenseForm({
           ) : null}
         </label>
       </div>
+
+      {categoryId !== '' ? (
+        <CategoryStatsBox
+          categoryId={categoryId}
+          date={date}
+          excludeExpenseId={editingExpense?.id}
+          refreshKey={refreshKey}
+        />
+      ) : null}
 
       <label className="flex flex-col gap-1.5 text-sm font-medium text-text">
         <span>
