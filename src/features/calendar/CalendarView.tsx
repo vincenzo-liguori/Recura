@@ -16,6 +16,7 @@ export interface CalendarViewProps {
   readonly onMonthChange: (month: MonthString) => void;
   readonly onSelectDate: (date: DateString) => void;
   readonly onOpenReport: (month: MonthString) => void;
+  readonly onOpenBackup: () => void;
 }
 
 const WEEKDAY_LABELS = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'] as const;
@@ -63,6 +64,7 @@ export function CalendarView({
   onMonthChange,
   onSelectDate,
   onOpenReport,
+  onOpenBackup,
 }: CalendarViewProps) {
   const [monthData, setMonthData] = useState<{
     readonly month: MonthString;
@@ -125,9 +127,14 @@ export function CalendarView({
     <section className="flex flex-col gap-6">
       <header className="flex items-center justify-between gap-2">
         <h1 className="text-xl font-semibold tracking-tight text-text">Recura</h1>
-        <Button variant="secondary" onClick={() => onOpenReport(month)}>
-          Resoconto
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" onClick={onOpenBackup}>
+            Backup
+          </Button>
+          <Button variant="secondary" onClick={() => onOpenReport(month)}>
+            Resoconto
+          </Button>
+        </div>
       </header>
 
       <div

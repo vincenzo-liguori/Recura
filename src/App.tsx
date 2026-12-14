@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from './components';
 import { getTodayLocal, toMonthString, type MonthString } from './domain';
+import { BackupView } from './features/backup';
 import { CalendarView } from './features/calendar';
 import { DayView } from './features/day';
 import { ReportView } from './features/report';
@@ -35,6 +35,7 @@ export function App() {
           onMonthChange={setLastCalendarMonth}
           onSelectDate={(date) => navigate({ name: 'day', date })}
           onOpenReport={(month) => navigate({ name: 'report', month })}
+          onOpenBackup={() => navigate({ name: 'backup' })}
         />
       ) : null}
 
@@ -51,19 +52,7 @@ export function App() {
       ) : null}
 
       {route.name === 'backup' ? (
-        <section className="flex flex-col gap-6">
-          <header className="flex items-center gap-2">
-            <Button variant="ghost" onClick={() => navigate({ name: 'calendar' })}>
-              ← Calendario
-            </Button>
-          </header>
-          <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
-            <h1 className="text-xl font-semibold text-text">Backup</h1>
-            <p className="mt-2 text-sm text-text-muted">
-              Esportazione e importazione saranno disponibili nella prossima versione.
-            </p>
-          </div>
-        </section>
+        <BackupView onBack={() => navigate({ name: 'calendar' })} />
       ) : null}
     </main>
   );
