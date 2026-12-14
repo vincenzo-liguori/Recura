@@ -121,25 +121,37 @@ describe('getCategoryPopupStats', () => {
 });
 
 describe('getCategoryReport', () => {
-  it('aggregates by category for the month sorted by total descending', () => {
+  it('includes categories with expenses in either month with previous total and diff', () => {
     const report = getCategoryReport(sampleExpenses, '2026-12');
     expect(report).toEqual([
       {
         categoryId: 'supermarket',
         totalCents: 9300,
+        previousTotalCents: 3000,
+        diffCents: 6300,
         count: 4,
         lastExpenseDate: '2026-12-20',
       },
       {
         categoryId: 'restaurants',
         totalCents: 1200,
+        previousTotalCents: 0,
+        diffCents: 1200,
         count: 1,
         lastExpenseDate: '2026-12-10',
+      },
+      {
+        categoryId: 'transport',
+        totalCents: 0,
+        previousTotalCents: 1500,
+        diffCents: -1500,
+        count: 0,
+        lastExpenseDate: null,
       },
     ]);
   });
 
-  it('returns an empty array for a month with no expenses', () => {
+  it('returns an empty array when neither month has expenses', () => {
     expect(getCategoryReport(sampleExpenses, '2026-01')).toEqual([]);
   });
 });

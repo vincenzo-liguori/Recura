@@ -53,6 +53,8 @@ export interface CategoryPopupStats {
 export interface CategoryReportItem {
   readonly categoryId: CategoryId;
   readonly totalCents: number;
+  readonly previousTotalCents: number;
+  readonly diffCents: number;
   readonly count: number;
   readonly lastExpenseDate: DateString | null;
 }
