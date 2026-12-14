@@ -13,6 +13,9 @@
   --color-accent: #2563eb;
   --color-accent-hover: #1d4ed8;
   --color-accent-contrast: #ffffff;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-danger-contrast: #ffffff;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -45,6 +48,9 @@
     --color-accent: #60a5fa;
     --color-accent-hover: #93c5fd;
     --color-accent-contrast: #0b0d10;
+    --color-danger: #f87171;
+    --color-danger-hover: #fca5a5;
+    --color-danger-contrast: #0b0d10;
   }
 }
 

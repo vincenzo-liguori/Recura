@@ -1,13 +1,8 @@
 import { useState } from 'react';
 import { Button } from './components';
-import {
-  formatDateShort,
-  formatMonthLabel,
-  getTodayLocal,
-  toMonthString,
-  type MonthString,
-} from './domain';
+import { formatMonthLabel, getTodayLocal, toMonthString, type MonthString } from './domain';
 import { CalendarView } from './features/calendar';
+import { DayView } from './features/day';
 import { useHashRoute, type Route } from './routing';
 
 function getRouteMonth(route: Route): MonthString | null {
@@ -43,21 +38,7 @@ export function App() {
       ) : null}
 
       {route.name === 'day' ? (
-        <section className="flex flex-col gap-6">
-          <header className="flex items-center gap-2">
-            <Button variant="ghost" onClick={() => navigate({ name: 'calendar' })}>
-              ← Calendario
-            </Button>
-          </header>
-          <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-6">
-            <h1 className="text-xl font-semibold text-text tabular-nums">
-              {formatDateShort(route.date)}
-            </h1>
-            <p className="mt-2 text-sm text-text-muted">
-              La schermata delle spese del giorno sarà disponibile nella prossima versione.
-            </p>
-          </div>
-        </section>
+        <DayView key={route.date} date={route.date} onBack={() => navigate({ name: 'calendar' })} />
       ) : null}
 
       {route.name === 'report' ? (
