@@ -10,6 +10,8 @@ export type {
   MonthString,
 } from './types';
 
+export type { BackupPayload, BackupValidationResult } from './backup';
+export { BACKUP_VERSION, parseAndValidateBackup, serializeBackup } from './backup';
 export { CATEGORIES, CATEGORY_BY_ID, getCategoryById, isCategoryId } from './categories';
 export { centsToInputString, formatCents, parseAmountToCents } from './money';
 export {
