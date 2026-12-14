@@ -19,7 +19,7 @@ PWA personale, minimale, a calendario, per registrare spese. Funziona offline su
 ### 3. Resoconto mensile
 - Totale del mese e confronto con il mese precedente.
 - Grafico a ciambella per categoria, grafico a barre per giorno.
-- Per ogni categoria: totale, numero di spese, ultima spesa.
+- Per ogni categoria: totale, numero di spese, ultima spesa, totale del mese precedente e differenza in EUR. Sono incluse le categorie con spese in almeno uno dei due mesi.
 
 ### Backup
 - Export di tutti i dati in JSON.

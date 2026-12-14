@@ -110,29 +110,44 @@ export function getCategoryReport(
   expenses: readonly Expense[],
   month: MonthString,
 ): CategoryReportItem[] {
+  const previousMonth = addMonths(month, -1);
   const byCategory = new Map<
     CategoryId,
-    { totalCents: number; count: number; lastExpenseDate: DateString | null }
+    {
+      totalCents: number;
+      previousTotalCents: number;
+      count: number;
+      lastExpenseDate: DateString | null;
+    }
   >();
 
-  for (const expense of expenses) {
-    if (toMonthString(expense.date) !== month) {
-      continue;
+  const ensureEntry = (categoryId: CategoryId) => {
+    const existing = byCategory.get(categoryId);
+    if (existing) {
+      return existing;
     }
+    const created = {
+      totalCents: 0,
+      previousTotalCents: 0,
+      count: 0,
+      lastExpenseDate: null,
+    };
+    byCategory.set(categoryId, created);
+    return created;
+  };
 
-    const existing = byCategory.get(expense.categoryId);
-    if (!existing) {
-      byCategory.set(expense.categoryId, {
-        totalCents: expense.amountCents,
-        count: 1,
-        lastExpenseDate: expense.date,
-      });
-    } else {
-      existing.totalCents += expense.amountCents;
-      existing.count += 1;
-      if (existing.lastExpenseDate === null || expense.date > existing.lastExpenseDate) {
-        existing.lastExpenseDate = expense.date;
+  for (const expense of expenses) {
+    const expenseMonth = toMonthString(expense.date);
+    if (expenseMonth === month) {
+      const entry = ensureEntry(expense.categoryId);
+      entry.totalCents += expense.amountCents;
+      entry.count += 1;
+      if (entry.lastExpenseDate === null || expense.date > entry.lastExpenseDate) {
+        entry.lastExpenseDate = expense.date;
       }
+    } else if (expenseMonth === previousMonth) {
+      const entry = ensureEntry(expense.categoryId);
+      entry.previousTotalCents += expense.amountCents;
     }
   }
 
@@ -140,8 +155,15 @@ export function getCategoryReport(
     .map(([categoryId, data]) => ({
       categoryId,
       totalCents: data.totalCents,
+      previousTotalCents: data.previousTotalCents,
+      diffCents: data.totalCents - data.previousTotalCents,
       count: data.count,
       lastExpenseDate: data.lastExpenseDate,
     }))
-    .sort((a, b) => b.totalCents - a.totalCents);
+    .sort((a, b) => {
+      if (b.totalCents !== a.totalCents) {
+        return b.totalCents - a.totalCents;
+      }
+      return b.previousTotalCents - a.previousTotalCents;
+    });
 }
